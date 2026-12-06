@@ -185,6 +185,190 @@ nav .links a.active::after{width:14px;left:calc(50% - 7px)}
 .qr-box .qr-close{margin-top:22px;padding:11px 26px;background:var(--bg3);border:1px solid var(--line2);border-radius:10px;font-size:13.5px;font-weight:600;color:var(--ink2);cursor:pointer;transition:all .2s}
 .qr-box .qr-close:hover{background:var(--surface2);border-color:var(--line3)}
 
+/* New modal for unavailable download */
+.unavailable-modal{display:none;position:fixed;inset:0;z-index:1000;background:rgba(15,23,42,0.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:20px}
+.unavailable-modal.show{display:flex;animation:fadeIn .25s ease}
+.unavailable-box{
+  background:var(--bg2);border:1px solid var(--line2);border-radius:24px;
+  padding:clamp(28px,5vw,40px) clamp(24px,5vw,36px);text-align:center;max-width:360px;width:100%;
+  box-shadow:0 28px 64px rgba(15,23,42,0.3),0 8px 24px rgba(99,102,241,0.1);
+  animation:slideUp .35s var(--ease);
+}
+.unavailable-box .icon{
+  width:64px;height:64px;margin:0 auto 20px;border-radius:50%;
+  background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);
+  display:flex;align-items:center;justify-content:center;
+}
+.unavailable-box .icon svg{width:32px;height:32px;fill:#ef4444}
+.unavailable-box h3{font-size:20px;font-weight:700;color:var(--ink);margin-bottom:8px;letter-spacing:-0.01em}
+.unavailable-box p{font-size:14.5px;color:var(--ink3);line-height:1.7;margin-bottom:24px}
+.unavailable-box .confirm-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:13px 40px;border-radius:12px;font-size:15px;font-weight:600;color:#fff;
+  background:linear-gradient(135deg,#6366f1,#8b5cf6);border:none;cursor:pointer;
+  transition:transform .2s var(--ease),filter .2s;box-shadow:0 8px 24px rgba(99,102,241,0.3);
+}
+.unavailable-box .confirm-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+
+@media(max-width:640px){.hub-grid{grid-template-columns:1fr;max-width:420px}}
+@media(prefers-reduced-motion:reduce){.bg-mesh::before,.bg-mesh::after,.bg-mesh .b3{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="bg-mesh"><div class="b3"></div></div>
+
+<nav>
+  <div class="container inner">
+    <a class="logo" href="index.html">
+      <span class="mark"><svg viewBox="0 0 24 24"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5zm-2 15l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></span>
+      冥城应用商店
+    </a>
+    <div class="links">
+      <a href="index.html">首页</a>
+      <a href="features.html">功能特性</a>
+      <a href="tools.html">所需工具</a>
+      <a href="tutorial.html">安装教程</a>
+      <a href="download.html" class="active">下载</a>
+      <a href="javascript:void(0)" onclick="showQR()">联系管理员</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<header class="page-head">
+  <div class="container">
+    <span class="pt-badge"><span class="dot"></span>选择版本 · 直接安装</span>
+    <h1>下载<span class="grad">应用</span></h1>
+    <p>选择适合你的版本，直接下载安装</p>
+  </div>
+</header>
+
+<section class="hub">
+  <div class="container">
+    <div class="hub-grid">
+
+      <!-- 独立版 -->
+      <div class="dl-card">
+        <div class="card-screenshot">
+          <img src="docs/standalone.jpg" alt="冥城应用商店独立版截图">
+        </div>
+        <h3>冥城应用商店·独立版</h3>
+        <div class="meta">独立商店 · 自动更新</div>
+        <button class="dl-btn" style="background:linear-gradient(135deg,#0ea5e9,#2563eb);box-shadow:0 8px 32px rgba(37,99,235,0.35),inset 0 1px 0 rgba(255,255,255,0.25)" onclick="showUnavailable()">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          立即下载
+        </button>
+        <p class="dl-note">激活需要激活码，请<a href="javascript:void(0)" onclick="showQR()">联系管理员</a></p>
+      </div>
+
+      <!-- 应用管家版 -->
+      <div class="dl-card">
+        <div class="card-screenshot">
+          <img src="docs/manager.jpg" alt="冥城应用商店应用管家版截图">
+        </div>
+        <h3>冥城应用商店·应用管家版</h3>
+        <div class="meta">车机版 · 最新版本</div>
+        <button class="dl-btn" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);box-shadow:0 8px 32px rgba(99,102,241,0.35),inset 0 1px 0 rgba(255,255,255,0.25)" onclick="showUnavailable()">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          立即下载
+        </button>
+        <p class="dl-note">激活需要激活码，请<a href="javascript:void(0)" onclick="showQR()">联系管理员</a></p>
+      </div>
+
+      <!-- 车机助手 (保留原下载) -->
+      <div class="dl-card">
+        <div class="card-icon-big" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed)">
+          <svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+        </div>
+        <h3>冥城车机助手《手机版安装工具》</h3>
+        <div class="meta">手机端 · 有线ADB安装</div>
+        <a href="https://gh-proxy.com/https://raw.githubusercontent.com/NJS98-UI/appstore-data/main/apk/%E5%86%A5%E5%9F%8E%E8%BD%A6%E6%9C%BA%E5%8A%A9%E6%89%8B.apk" class="dl-btn" download="冥城车机助手.apk" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);box-shadow:0 8px 32px rgba(139,92,246,0.35),inset 0 1px 0 rgba(255,255,255,0.25)">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          下载 APK
+        </a>
+        <p class="dl-note">手机端安装工具，详见<a href="tutorial.html">安装教程</a></p>
+      </div>
+
+      <!-- 车机工具箱 (保留原下载) -->
+      <div class="dl-card">
+        <div class="card-screenshot">
+          <img src="docs/toolbox.jpg" alt="冥城车机工具箱截图">
+        </div>
+        <h3>冥城车机工具箱</h3>
+        <div class="meta">车机端 · 投屏 / 空调 / 车窗 / 盲区 / 记录仪</div>
+        <a href="https://gh-proxy.com/https://raw.githubusercontent.com/NJS98-UI/appstore-data/main/apk/冥城车机工具箱.apk" class="dl-btn" download="冥城车机工具箱.apk" style="background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 8px 32px rgba(16,185,129,0.35),inset 0 1px 0 rgba(255,255,255,0.25)">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          下载 APK
+        </a>
+        <div class="card-feature">
+          <div class="cf-title">
+            <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>
+            记录仪开门语音投屏
+          </div>
+          <p>调用原车360摄像头，打开车门时自动唤醒并语音提醒，画面实时投屏到车机大屏，无需手动操作，上车即可查看影像。</p>
+          <div class="cf-note">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            仅 X70L 车型可用，其他车型请自测
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- QR Modal -->
+<div class="qr-modal" id="qrModal" onclick="if(event.target===this)closeQR()">
+  <div class="qr-box">
+    <div class="qr-title">联系管理员</div>
+    <div class="qr-hint">微信扫一扫添加好友</div>
+    <div class="qr-img"><img src="docs/admin.jpg" alt="管理员微信二维码"></div>
+    <div class="qr-tip">微信扫一扫</div>
+    <button class="qr-close" onclick="closeQR()">关闭</button>
+  </div>
+</div>
+
+<!-- Unavailable Modal -->
+<div class="unavailable-modal" id="unavailableModal" onclick="if(event.target===this)closeUnavailable()">
+  <div class="unavailable-box">
+    <div class="icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+    </div>
+    <h3>暂不对外开放</h3>
+    <p>该版本下载暂未开放，<br>请耐心等待后续通知。</p>
+    <button class="confirm-btn" onclick="closeUnavailable()">确认</button>
+  </div>
+</div>
+
+<script>
+function showQR(){document.getElementById('qrModal').classList.add('show');document.body.style.overflow='hidden'}
+function closeQR(){document.getElementById('qrModal').classList.remove('show');document.body.style.overflow=''}
+function showUnavailable(){document.getElementById('unavailableModal').classList.add('show');document.body.style.overflow='hidden'}
+function closeUnavailable(){document.getElementById('unavailableModal').classList.remove('show');document.body.style.overflow=''}
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    closeQR();
+    closeUnavailable();
+  }
+});
+</script>
+</body>
+</html>x 64px rgba(15,23,42,0.25),0 8px 24px rgba(99,102,241,0.08);
+  animation:slideUp .35s var(--ease);
+}
+@keyframes slideUp{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+.qr-box .qr-title{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.qr-box .qr-hint{font-size:13.5px;color:var(--ink3);margin-bottom:22px}
+.qr-box .qr-img{width:min(200px,60vw);margin:0 auto;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#fff;padding:8px}
+.qr-box .qr-img img{width:100%;display:block;border-radius:8px}
+.qr-box .qr-tip{margin-top:16px;font-size:12.5px;color:var(--brand);font-weight:600}
+.qr-box .qr-close{margin-top:22px;padding:11px 26px;background:var(--bg3);border:1px solid var(--line2);border-radius:10px;font-size:13.5px;font-weight:600;color:var(--ink2);cursor:pointer;transition:all .2s}
+.qr-box .qr-close:hover{background:var(--surface2);border-color:var(--line3)}
+
 @media(max-width:640px){.hub-grid{grid-template-columns:1fr;max-width:420px}}
 @media(prefers-reduced-motion:reduce){.bg-mesh::before,.bg-mesh::after,.bg-mesh .b3{animation:none}}
 </style>
