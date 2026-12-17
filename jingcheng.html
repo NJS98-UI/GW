@@ -121,32 +121,31 @@ nav .links a:hover{color:var(--brand)}
 .sec-head h2{font-size:clamp(26px,4.5vw,40px);font-weight:900;color:var(--ink);letter-spacing:-0.02em;margin-bottom:10px;text-wrap:balance}
 .sec-head p{font-size:clamp(14px,2vw,16px);color:var(--ink3);max-width:520px;margin:0 auto}
 
-/* Feature rows — 一行说明配一张图 */
-.feat-rows{
-  display:flex;flex-direction:column;gap:clamp(28px,5vw,56px);
+/* ===== 功能文字 + 预览图（左右分栏） ===== */
+.split{
+  display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);
+  gap:clamp(28px,4.5vw,56px);align-items:start;
   animation:fadeUp .7s var(--ease) .2s both;
 }
-.feat-row{
-  display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);
-  align-items:center;
-}
-.feat-row.rev .fr-img{order:1}
-.feat-row.rev .fr-txt{order:2}
-@media(max-width:768px){.feat-row{grid-template-columns:1fr}.feat-row.rev .fr-img{order:1}.feat-row.rev .fr-txt{order:2}}
-.fr-txt .fr-num{
-  display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;
-  color:var(--brand);letter-spacing:0.05em;margin-bottom:14px;
-}
-.fr-txt .fr-num::before{content:'';width:28px;height:2px;border-radius:2px;background:linear-gradient(90deg,#6366f1,#a855f7)}
-.fr-txt h3{font-size:clamp(22px,3.5vw,30px);font-weight:900;color:var(--ink);letter-spacing:-0.02em;margin-bottom:12px;line-height:1.2}
-.fr-txt h3 .root{font-size:13px;font-weight:700;color:#b45309;vertical-align:3px;margin-left:6px;padding:3px 10px;border-radius:100px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);white-space:nowrap}
-.fr-txt p{font-size:clamp(14px,2vw,16px);color:var(--ink3);line-height:1.85}
-.fr-img{
-  position:relative;border-radius:var(--radius);overflow:hidden;
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.fl-item{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line2)}
+.fl-item:last-child{border-bottom:none}
+.fl-num{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:1px;min-width:22px;padding-top:3px}
+.fl-item h3{font-size:clamp(16px,2.2vw,18px);font-weight:800;color:var(--ink);margin-bottom:3px;letter-spacing:-0.01em}
+.fl-item h3 .root{font-size:11px;font-weight:700;color:#b45309;margin-left:6px;padding:2px 8px;border-radius:100px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);vertical-align:2px;white-space:nowrap}
+.fl-item p{font-size:13.5px;color:var(--ink3);line-height:1.7}
+.preview-wall{position:sticky;top:76px}
+.pw-title{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--ink);margin-bottom:12px}
+.pw-title::before{content:'';width:4px;height:16px;border-radius:2px;background:linear-gradient(180deg,#6366f1,#a855f7)}
+.pw-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pw-grid img{
+  width:100%;display:block;border-radius:12px;
   border:1px solid var(--line2);
-  box-shadow:0 24px 60px -20px rgba(15,23,42,0.3);
+  box-shadow:0 10px 28px -14px rgba(15,23,42,0.3);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease);
 }
-.fr-img img{width:100%;display:block}
+.pw-grid img:hover{transform:translateY(-3px);box-shadow:0 18px 40px -14px rgba(15,23,42,0.4)}
+@media(max-width:900px){.preview-wall{position:static}}
 
 /* Gallery */
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,20px);animation:fadeUp .7s var(--ease) .2s both}
@@ -238,69 +237,70 @@ footer a:hover{color:var(--brand)}
       <h2>一辆车，装下所有可能</h2>
       <p>从空调到娱乐，从壁纸到应用内嵌，境城桌面把车机做成你想要的样子</p>
     </div>
-    <div class="feat-rows">
-      <!-- 1. 原车空调 -->
-      <div class="feat-row">
-        <div class="fr-txt">
-          <div class="fr-num">01 · 原车空调控制</div>
-          <h3>空调，还你原车手感</h3>
-          <p>直接调用原车空调协议，温度、风量、A/C、前后除雾一手掌控，界面还原原车质感，不破原车功能。</p>
+    <div class="split">
+      <div class="feat-list">
+        <div class="fl-item">
+          <div class="fl-num">01</div>
+          <div>
+            <h3>原车空调</h3>
+            <p>直接调用原车空调协议，温度、风量、A/C、前后除雾一手掌控，界面还原原车质感，不破原车功能。</p>
+          </div>
         </div>
-        <div class="fr-img"><img src="docs/jc-pip.jpg" alt="原车空调控制" loading="lazy"></div>
+        <div class="fl-item">
+          <div class="fl-num">02</div>
+          <div>
+            <h3>快捷车控</h3>
+            <p>后备箱、驻车、氛围灯、驾驶模式、折叠后视镜……全部做成桌面快捷开关，点一下就到位。</p>
+          </div>
+        </div>
+        <div class="fl-item">
+          <div class="fl-num">03</div>
+          <div>
+            <h3>悬浮画中画</h3>
+            <p>导航、视频、倒车影像任意悬浮，窗口可拖拽、可缩放，边导航边娱乐两不误。</p>
+          </div>
+        </div>
+        <div class="fl-item">
+          <div class="fl-num">04</div>
+          <div>
+            <h3>音乐模式</h3>
+            <p>全屏音乐模式：黑胶唱片封面、歌词逐行滚动、歌名歌手一应俱全，自动识别车机音乐源。</p>
+          </div>
+        </div>
+        <div class="fl-item">
+          <div class="fl-num">05</div>
+          <div>
+            <h3>CarPlay 模式</h3>
+            <p>CarPlay 式分栏布局：应用卡片、车辆概况、媒体播放各居其位，大屏好体验一步到位。</p>
+          </div>
+        </div>
+        <div class="fl-item">
+          <div class="fl-num">06</div>
+          <div>
+            <h3>手机上传壁纸</h3>
+            <p>手机扫码上传壁纸，支持 MP4 动态视频，视频音频可独立开关，动静随心。</p>
+          </div>
+        </div>
+        <div class="fl-item">
+          <div class="fl-num">07</div>
+          <div>
+            <h3>LSP 内嵌任意应用 <span class="root">需 Root</span></h3>
+            <p>通过 LSP 把任意手机应用内嵌进车机桌面，应用生态彻底打开；无需 Root 也可正常使用其余全部功能。</p>
+          </div>
+        </div>
       </div>
-      <!-- 2. 快捷车控 -->
-      <div class="feat-row rev">
-        <div class="fr-txt">
-          <div class="fr-num">02 · 快捷车控</div>
-          <h3>常用车控，点一下就到位</h3>
-          <p>后备箱、驻车、氛围灯、驾驶模式、折叠后视镜……全部做成桌面快捷开关，不用再翻层层菜单。</p>
+      <div class="preview-wall">
+        <div class="pw-title">实拍预览</div>
+        <div class="pw-grid">
+          <img src="docs/jc-pip.jpg" alt="境城桌面预览" loading="lazy">
+          <img src="docs/jc-dash.jpg" alt="境城桌面预览" loading="lazy">
+          <img src="docs/jc-wallpaper.jpg" alt="境城桌面预览" loading="lazy">
+          <img src="docs/jc-lyrics.jpg" alt="境城桌面预览" loading="lazy">
+          <img src="docs/jc-carplay.jpg" alt="境城桌面预览" loading="lazy">
+          <img src="docs/jc-lsp.jpg" alt="境城桌面预览" loading="lazy">
+          <img src="docs/jc-ctrl.jpg" alt="境城桌面预览" loading="lazy">
+          <img src="docs/jc-ac.jpg" alt="境城桌面预览" loading="lazy">
         </div>
-        <div class="fr-img"><img src="docs/jc-dash.jpg" alt="快捷车控" loading="lazy"></div>
-      </div>
-      <!-- 3. 悬浮画中画 -->
-      <div class="feat-row">
-        <div class="fr-txt">
-          <div class="fr-num">03 · 悬浮画中画</div>
-          <h3>画面随想随看，互不打扰</h3>
-          <p>导航、视频、倒车影像任意悬浮，窗口可拖拽、可缩放，边导航边娱乐两不误。</p>
-        </div>
-        <div class="fr-img"><img src="docs/jc-wallpaper.jpg" alt="悬浮画中画" loading="lazy"></div>
-      </div>
-      <!-- 4. 音乐模式 -->
-      <div class="feat-row rev">
-        <div class="fr-txt">
-          <div class="fr-num">04 · 音乐模式</div>
-          <h3>全屏沉浸，音乐就该这样</h3>
-          <p>黑胶唱片封面、歌词逐行滚动、歌名歌手自动识别，自动侦测车机音乐源，上车就能接着听。</p>
-        </div>
-        <div class="fr-img"><img src="docs/jc-lyrics.jpg" alt="音乐模式" loading="lazy"></div>
-      </div>
-      <!-- 5. CarPlay 模式 -->
-      <div class="feat-row">
-        <div class="fr-txt">
-          <div class="fr-num">05 · CarPlay 模式</div>
-          <h3>熟悉的分栏，一上车就顺手</h3>
-          <p>应用卡片、车辆概况、媒体播放各居其位，CarPlay 式分栏布局，大屏好体验一步到位。</p>
-        </div>
-        <div class="fr-img"><img src="docs/jc-carplay.jpg" alt="CarPlay 模式" loading="lazy"></div>
-      </div>
-      <!-- 6. 手机上传壁纸 MP4 -->
-      <div class="feat-row rev">
-        <div class="fr-txt">
-          <div class="fr-num">06 · 手机上传壁纸 · MP4 视频</div>
-          <h3>壁纸随心换，动静皆可</h3>
-          <p>壁纸直接从手机上传，支持 MP4 动态视频，视频音频可独立开关——要氛围还是要安静，你说了算。</p>
-        </div>
-        <div class="fr-img"><img src="docs/jc-lsp.jpg" alt="手机上传壁纸" loading="lazy"></div>
-      </div>
-      <!-- 7. LSP 内嵌 -->
-      <div class="feat-row">
-        <div class="fr-txt">
-          <div class="fr-num">07 · LSP 内嵌任意应用</div>
-          <h3>应用生态，彻底打开 <span class="root">需 Root</span></h3>
-          <p>通过 LSP 把任意手机应用内嵌进车机桌面，应用生态彻底打开；无需 Root 也可正常使用其余全部功能。</p>
-        </div>
-        <div class="fr-img"><img src="docs/jc-ctrl.jpg" alt="LSP 内嵌任意应用" loading="lazy"></div>
       </div>
     </div>
   </div>
