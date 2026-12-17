@@ -102,70 +102,6 @@ nav .links a.active::after{width:14px;left:calc(50% - 7px)}
 .hub{padding:0 0 clamp(56px,8vw,80px)}
 .hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:clamp(16px,2.5vw,24px);max-width:min(960px,100%);margin:0 auto;animation:fadeUp .7s var(--ease) .24s both}
 
-/* ===== 境城桌面 独立展示区（暗色大厂风） ===== */
-.jc-sec{padding:0 0 clamp(32px,5vw,48px)}
-.jc-panel{
-  position:relative;overflow:hidden;border-radius:var(--radius);
-  background:radial-gradient(ellipse 90% 80% at 85% -10%,rgba(168,85,247,0.35),transparent 55%),
-             radial-gradient(ellipse 70% 60% at 5% 110%,rgba(99,102,241,0.35),transparent 55%),
-             #0b1020;
-  color:#fff;padding:clamp(24px,4.5vw,48px);
-  box-shadow:0 30px 70px -20px rgba(15,23,42,0.5);
-  animation:fadeUp .7s var(--ease) .2s both;
-}
-.jc-panel::after{content:'';position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,rgba(192,132,252,0.6),transparent)}
-.jc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:clamp(18px,3vw,26px)}
-.jc-badge{
-  display:inline-flex;align-items:center;gap:7px;padding:7px 15px;border-radius:100px;
-  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.16);
-  font-size:12.5px;font-weight:700;color:rgba(255,255,255,0.85);margin-bottom:14px;
-}
-.jc-badge .dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;animation:blink 2s ease infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
-.jc-info h2{
-  font-size:clamp(26px,4.5vw,38px);font-weight:900;letter-spacing:-0.02em;line-height:1.15;margin-bottom:8px;
-}
-.jc-info h2 .grad{
-  background:linear-gradient(135deg,#818cf8,#c084fc,#f0abfc);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-}
-.jc-info .slogan{font-size:clamp(13.5px,1.9vw,15.5px);color:rgba(255,255,255,0.65);max-width:520px;line-height:1.75}
-.jc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.jc-chips span{
-  padding:6px 13px;border-radius:100px;font-size:12.5px;font-weight:600;
-  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.8);
-}
-.jc-chips span.root{color:#fbbf24;border-color:rgba(251,191,36,0.35);background:rgba(251,191,36,0.08)}
-.jc-btn{
-  display:inline-flex;align-items:center;gap:8px;flex-shrink:0;
-  padding:14px 30px;border-radius:14px;font-size:15px;font-weight:700;color:#fff;
-  background:linear-gradient(135deg,#6366f1,#a855f7);
-  box-shadow:0 10px 30px -6px rgba(99,102,241,0.65),inset 0 1px 0 rgba(255,255,255,0.25);
-  transition:transform .25s var(--ease),box-shadow .25s var(--ease);
-}
-.jc-btn:hover{transform:translateY(-2px);box-shadow:0 14px 38px -6px rgba(99,102,241,0.7)}
-.jc-btn svg{width:18px;height:18px;fill:currentColor}
-.jc-side{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-.jc-side .jc-note{font-size:12.5px;color:rgba(255,255,255,0.45)}
-.jc-side .jc-note a{color:rgba(255,255,255,0.75);text-decoration:underline}
-.jc-shots{display:grid;grid-template-columns:2.2fr 1fr;gap:clamp(10px,1.8vw,16px)}
-.jc-shots .big{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.14);box-shadow:0 20px 50px -16px rgba(0,0,0,0.7)}
-.jc-shots .big img{width:100%;display:block}
-.jc-shots .col{display:grid;grid-template-rows:1fr 1fr;gap:clamp(10px,1.8vw,16px)}
-.jc-shots .col .s{border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.14);box-shadow:0 14px 36px -14px rgba(0,0,0,0.65)}
-.jc-shots .col .s img{width:100%;height:100%;object-fit:cover;display:block}
-@media(max-width:640px){
-  .jc-shots{grid-template-columns:1fr}
-  .jc-shots .col{grid-template-rows:none;grid-template-columns:1fr 1fr}
-  .jc-side{align-items:stretch;text-align:left;width:100%}
-  .jc-btn{justify-content:center}
-}
-
-/* 原有下载区标题 */
-.hub-title{text-align:center;margin-bottom:clamp(20px,3vw,28px)}
-.hub-title h2{font-size:clamp(20px,3.2vw,26px);font-weight:800;color:var(--ink);letter-spacing:-0.01em}
-.hub-title .bar{width:44px;height:3px;border-radius:100px;background:linear-gradient(135deg,#6366f1,#a855f7);margin:10px auto 0}
-
 /* Glassmorphism card — white frosted */
 .dl-card{
   position:relative;display:flex;flex-direction:column;padding:clamp(22px,3vw,30px);
@@ -293,7 +229,6 @@ body.modal-open{overflow:hidden;position:fixed;width:100%}
     </a>
     <div class="links">
       <a href="index.html">首页</a>
-      <a href="jingcheng.html">境城桌面</a>
       <a href="features.html">功能特性</a>
       <a href="tools.html">所需工具</a>
       <a href="tutorial.html">安装教程</a>
@@ -313,47 +248,8 @@ body.modal-open{overflow:hidden;position:fixed;width:100%}
   </div>
 </header>
 
-<!-- ===== 境城桌面（独立区块） ===== -->
-<section class="jc-sec" id="jingcheng">
-  <div class="container">
-    <div class="jc-panel">
-      <div class="jc-top">
-        <div class="jc-info">
-          <div class="jc-badge"><span class="dot"></span>冥城开发 · 全新车机桌面</div>
-          <h2>境城桌面<br><span class="grad">重新定义你的车机桌面</span></h2>
-          <p class="slogan">原车空调 · 快捷车控 · 悬浮画中画 · 音乐模式 · CarPlay 模式 · MP4 视频壁纸，桌面即系统，上车即上手。</p>
-          <div class="jc-chips">
-            <span>原车空调</span>
-            <span>快捷车控</span>
-            <span>悬浮画中画</span>
-            <span>音乐模式</span>
-            <span>CarPlay 模式</span>
-            <span>MP4 视频壁纸</span>
-            <span class="root">LSP 内嵌任意应用 · 需 Root</span>
-          </div>
-        </div>
-        <div class="jc-side">
-          <a href="https://gh-proxy.com/https://raw.githubusercontent.com/NJS98-UI/appstore-data/main/apk/%E5%A2%83%E5%9F%8E%E6%A1%8C%E9%9D%A2.apk" class="jc-btn" download="境城桌面.apk">
-            <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-            下载境城桌面 APK
-          </a>
-          <div class="jc-note">如有问题请联系管理员 · <a href="jingcheng.html">查看详细介绍 →</a></div>
-        </div>
-      </div>
-      <div class="jc-shots">
-        <div class="big"><img src="docs/jc-home.webp" alt="境城桌面主界面"></div>
-        <div class="col">
-          <div class="s"><img src="docs/jc-music.jpg" alt="音乐模式" loading="lazy"></div>
-          <div class="s"><img src="docs/jc-lyrics.jpg" alt="全屏歌词" loading="lazy"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="hub">
   <div class="container">
-    <div class="hub-title"><h2>冥城应用商店 · 下载列表</h2><div class="bar"></div></div>
     <div class="hub-grid">
 
       <!-- 独立版 -->
