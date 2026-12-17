@@ -163,48 +163,6 @@ nav .links a:hover{color:var(--brand)}
   .card .ar{display:none}
 }
 
-/* ===== 境城桌面 Showcase（说明 + 图） ===== */
-.showcase{
-  display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,52px);
-  align-items:center;max-width:min(960px,100%);margin:0 auto clamp(40px,6vw,64px);
-  text-align:left;animation:fadeUp .7s var(--ease) .3s both;
-}
-.sc-text .sc-tag{
-  display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:100px;
-  font-size:12.5px;font-weight:700;color:#7c3aed;
-  background:rgba(139,92,246,0.09);border:1px solid rgba(139,92,246,0.2);margin-bottom:16px;
-}
-.sc-text .sc-tag .dot{width:7px;height:7px;border-radius:50%;background:#a855f7;box-shadow:0 0 8px #a855f7}
-.sc-text h2{
-  font-size:clamp(26px,4.5vw,40px);font-weight:900;letter-spacing:-0.02em;
-  color:var(--ink);line-height:1.15;margin-bottom:12px;
-}
-.sc-text h2 .grad{
-  background:linear-gradient(135deg,#6366f1,#a855f7);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-}
-.sc-text p{font-size:clamp(14px,2vw,16px);color:var(--ink3);line-height:1.75;margin-bottom:18px;max-width:480px}
-.sc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
-.sc-chips span{
-  padding:6px 13px;border-radius:100px;font-size:12.5px;font-weight:600;
-  color:var(--ink3);background:var(--bg2);border:1px solid var(--line);
-}
-.sc-chips span.root{color:#b45309;border-color:rgba(245,158,11,0.35);background:rgba(245,158,11,0.08)}
-.sc-text .btn-p{padding:16px 38px;font-size:16px;border-radius:var(--radius-sm)}
-.sc-img{
-  position:relative;border-radius:var(--radius);overflow:hidden;
-  border:1px solid var(--line2);
-  box-shadow:0 30px 70px -20px rgba(15,23,42,0.35);
-}
-.sc-img img{width:100%;display:block}
-.sc-img .sc-badge{
-  position:absolute;top:14px;right:14px;padding:6px 14px;border-radius:100px;
-  font-size:12px;font-weight:700;color:#fff;
-  background:rgba(15,23,42,0.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  border:1px solid rgba(255,255,255,0.2);
-}
-@media(max-width:768px){.showcase{grid-template-columns:1fr}.sc-img{order:-1}}
-
 /* Stats */
 .stats{
   display:flex;justify-content:center;gap:clamp(28px,5vw,56px);
@@ -268,40 +226,14 @@ nav .links a:hover{color:var(--brand)}
     <h1>冥城玩车机<br><span class="grad">重新定义车机体验</span></h1>
     <p class="hero-sub">车机应用管理 · 资源下载 · 免费娱乐 · 手机互联<br>激活即用，畅享完整服务</p>
     <div class="hero-cta">
-      <a href="https://gh-proxy.com/https://raw.githubusercontent.com/NJS98-UI/appstore-data/main/apk/%E5%A2%83%E5%9F%8E%E6%A1%8C%E9%9D%A2.apk" class="btn-p" download="境城桌面.apk" style="padding:18px 44px;font-size:17px;border-radius:18px">
+      <a href="download.html" class="btn-p">
         <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-        立即下载境城桌面
+        立即下载
       </a>
       <a href="jingcheng.html" class="btn-g">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2h-5l2 2v1h-1l-2-2h-2l-2 2H9v-1l2-2H4a2 2 0 01-2-2V6a2 2 0 012-2zm0 2v10h16V6H4z"/></svg>
-        查看详细介绍
+        境城桌面
       </a>
-    </div>
-
-    <!-- 境城桌面 showcase：一条说明配一张图 -->
-    <div class="showcase" id="showcase">
-      <div class="sc-text">
-        <span class="sc-tag"><span class="dot"></span>冥城开发 · 全新车机桌面</span>
-        <h2>境城桌面<br><span class="grad">重新定义你的车机桌面</span></h2>
-        <p>支持原车空调、快捷车控、悬浮画中画，音乐模式自动识别车机音乐源，CarPlay 模式分栏布局上车即用；手机上传壁纸支持 MP4 视频并可独立开关声音，LSP 内嵌任意应用（需 Root）。</p>
-        <div class="sc-chips">
-          <span>原车空调</span>
-          <span>快捷车控</span>
-          <span>悬浮画中画</span>
-          <span>音乐模式</span>
-          <span>CarPlay 模式</span>
-          <span>MP4 视频壁纸</span>
-          <span class="root">LSP 内嵌 · 需 Root</span>
-        </div>
-        <a href="https://gh-proxy.com/https://raw.githubusercontent.com/NJS98-UI/appstore-data/main/apk/%E5%A2%83%E5%9F%8E%E6%A1%8C%E9%9D%A2.apk" class="btn-p" download="境城桌面.apk">
-          <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-          下载境城桌面 APK
-        </a>
-      </div>
-      <div class="sc-img">
-        <img src="docs/jc-home.webp" alt="境城桌面主界面">
-        <span class="sc-badge">境城桌面 · 实车实拍</span>
-      </div>
     </div>
 
     <div class="features-title">
@@ -310,6 +242,14 @@ nav .links a:hover{color:var(--brand)}
     </div>
 
     <div class="cards">
+      <!-- 0. 境城桌面 -->
+      <a href="jingcheng.html" class="card" style="--card-grad:linear-gradient(135deg,#8b5cf6,#c084fc);--card-shadow:rgba(139,92,246,0.3)">
+        <div class="top-bar"></div>
+        <div class="ic"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2h-5l2 2v1h-1l-2-2h-2l-2 2H9v-1l2-2H4a2 2 0 01-2-2V6a2 2 0 012-2zm0 2v10h16V6H4z"/></svg></div>
+        <h3>境城桌面</h3>
+        <p>空调车控 · 音乐模式 · CarPlay</p>
+        <div class="ar"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></div>
+      </a>
       <!-- 1. 所需工具 -->
       <a href="tools.html" class="card" style="--card-grad:linear-gradient(135deg,#f97316,#fb923c);--card-shadow:rgba(249,115,22,0.3)">
         <div class="top-bar"></div>

@@ -130,8 +130,8 @@ nav .links a:hover{color:var(--brand)}
   display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);
   align-items:center;
 }
-.feat-row.rev .fr-img{order:2}
-.feat-row.rev .fr-txt{order:1}
+.feat-row.rev .fr-img{order:1}
+.feat-row.rev .fr-txt{order:2}
 @media(max-width:768px){.feat-row{grid-template-columns:1fr}.feat-row.rev .fr-img{order:1}.feat-row.rev .fr-txt{order:2}}
 .fr-txt .fr-num{
   display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;
@@ -226,26 +226,12 @@ footer a:hover{color:var(--brand)}
         <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
         立即下载境城桌面 APK
       </a>
-      <a href="#features" class="btn-g">查看功能介绍</a>
-    </div>
-    <div class="hero-shot"><img src="docs/jc-home.webp" alt="境城桌面主界面预览"></div>
-  </div>
-</section>
-
-<!-- ===== 数据条 ===== -->
-<section class="sec" style="padding-top:clamp(36px,5vw,56px)">
-  <div class="container">
-    <div class="strip">
-      <div class="st"><div class="n">7+</div><div class="l">核心功能</div></div>
-      <div class="st"><div class="n">MP4</div><div class="l">视频动态壁纸</div></div>
-      <div class="st"><div class="n">0 门槛</div><div class="l">免 Root 基础功能</div></div>
-      <div class="st"><div class="n">Root</div><div class="l">LSP 内嵌扩展</div></div>
     </div>
   </div>
 </section>
 
 <!-- ===== 功能宫格 ===== -->
-<section class="sec" id="features" style="padding-top:0">
+<section class="sec" id="features">
   <div class="container">
     <div class="sec-head">
       <span class="tag">FEATURES</span>
@@ -269,7 +255,7 @@ footer a:hover{color:var(--brand)}
           <h3>常用车控，点一下就到位</h3>
           <p>后备箱、驻车、氛围灯、驾驶模式、折叠后视镜……全部做成桌面快捷开关，不用再翻层层菜单。</p>
         </div>
-        <div class="fr-img"><img src="docs/jc-ctrl.jpg" alt="快捷车控" loading="lazy"></div>
+        <div class="fr-img"><img src="docs/jc-dash.jpg" alt="快捷车控" loading="lazy"></div>
       </div>
       <!-- 3. 悬浮画中画 -->
       <div class="feat-row">
@@ -287,79 +273,36 @@ footer a:hover{color:var(--brand)}
           <h3>全屏沉浸，音乐就该这样</h3>
           <p>黑胶唱片封面、歌词逐行滚动、歌名歌手自动识别，自动侦测车机音乐源，上车就能接着听。</p>
         </div>
-        <div class="fr-img"><img src="docs/jc-music.jpg" alt="音乐模式" loading="lazy"></div>
+        <div class="fr-img"><img src="docs/jc-lyrics.jpg" alt="音乐模式" loading="lazy"></div>
       </div>
-      <!-- 5. 全屏歌词 -->
+      <!-- 5. CarPlay 模式 -->
       <div class="feat-row">
         <div class="fr-txt">
-          <div class="fr-num">05 · 全屏歌词</div>
-          <h3>一句句，唱进心里</h3>
-          <p>歌词全屏逐行滚动，封面歌名同屏呈现，沉浸式音乐界面，驾驶路上更有氛围。</p>
-        </div>
-        <div class="fr-img"><img src="docs/jc-lyrics.jpg" alt="全屏歌词" loading="lazy"></div>
-      </div>
-      <!-- 6. CarPlay 模式 -->
-      <div class="feat-row rev">
-        <div class="fr-txt">
-          <div class="fr-num">06 · CarPlay 模式</div>
+          <div class="fr-num">05 · CarPlay 模式</div>
           <h3>熟悉的分栏，一上车就顺手</h3>
           <p>应用卡片、车辆概况、媒体播放各居其位，CarPlay 式分栏布局，大屏好体验一步到位。</p>
         </div>
         <div class="fr-img"><img src="docs/jc-carplay.jpg" alt="CarPlay 模式" loading="lazy"></div>
       </div>
-      <!-- 7. 手机上传壁纸 MP4 -->
-      <div class="feat-row">
+      <!-- 6. 手机上传壁纸 MP4 -->
+      <div class="feat-row rev">
         <div class="fr-txt">
-          <div class="fr-num">07 · 手机上传壁纸 · MP4 视频</div>
+          <div class="fr-num">06 · 手机上传壁纸 · MP4 视频</div>
           <h3>壁纸随心换，动静皆可</h3>
           <p>壁纸直接从手机上传，支持 MP4 动态视频，视频音频可独立开关——要氛围还是要安静，你说了算。</p>
         </div>
-        <div class="fr-img"><img src="docs/jc-wallpaper.jpg" alt="MP4 视频壁纸" loading="lazy"></div>
+        <div class="fr-img"><img src="docs/jc-lsp.jpg" alt="手机上传壁纸" loading="lazy"></div>
       </div>
-      <!-- 8. LSP 内嵌 -->
-      <div class="feat-row rev">
+      <!-- 7. LSP 内嵌 -->
+      <div class="feat-row">
         <div class="fr-txt">
-          <div class="fr-num">08 · LSP 内嵌任意应用</div>
+          <div class="fr-num">07 · LSP 内嵌任意应用</div>
           <h3>应用生态，彻底打开 <span class="root">需 Root</span></h3>
           <p>通过 LSP 把任意手机应用内嵌进车机桌面，应用生态彻底打开；无需 Root 也可正常使用其余全部功能。</p>
         </div>
-        <div class="fr-img"><img src="docs/jc-lsp.jpg" alt="LSP 内嵌任意应用" loading="lazy"></div>
+        <div class="fr-img"><img src="docs/jc-wallpaper.jpg" alt="LSP 内嵌任意应用" loading="lazy"></div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ===== 截图画廊 ===== -->
-<section class="sec" style="padding-top:0">
-  <div class="container">
-    <div class="sec-head">
-      <span class="tag">GALLERY</span>
-      <h2>好看，是第一生产力</h2>
-      <p>每一屏都经过打磨，实车实拍，所见即所得</p>
-    </div>
-    <div class="gallery">
-      <div class="shot">
-        <img src="docs/jc-home.webp" alt="境城桌面主界面" loading="lazy">
-        <div class="cap">桌面主界面 <span>应用卡片 · 车辆概况 · 媒体播放</span></div>
-      </div>
-      <div class="shot">
-        <img src="docs/jc-dash.jpg" alt="仪表与车控总览" loading="lazy">
-        <div class="cap">仪表 · 车控总览 <span>驾驶信息一目了然</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 下载 CTA ===== -->
-<section class="cta">
-  <div class="container">
-    <h2>现在，就换上境城桌面</h2>
-    <p>免费下载 · 安装即用 · 如有问题请联系管理员</p>
-    <a href="https://gh-proxy.com/https://raw.githubusercontent.com/NJS98-UI/appstore-data/main/apk/%E5%A2%83%E5%9F%8E%E6%A1%8C%E9%9D%A2.apk" class="btn-p" download="境城桌面.apk">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-      下载境城桌面 APK
-    </a>
-    <div class="note">安装或使用遇到问题？<a href="javascript:void(0)" onclick="alert('请通过「冥城玩车机」首页的联系管理员添加微信反馈')">联系我们</a></div>
   </div>
 </section>
 
